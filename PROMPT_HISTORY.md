@@ -594,3 +594,12 @@ User confirmed the project was not uploaded to GitHub. Initialized a local main-
 ## GitHub publication
 
 User supplied https://github.com/AdityaBansal0123/conceptions. Verified the remote had no refs, connected origin, committed the 116 reviewed files using an explicit Codex commit identity because no local author identity was configured, and successfully pushed main. Secrets/local databases/generated runtime artifacts were excluded. GitHub publication succeeded; Render/Neon hosting has not occurred and remains blocked on account access/private database configuration.
+
+
+## Clean application interface
+
+User requested: "first of all you have remove the demo things from this application i just want clean application". Removed public recruiter navigation, repeated evaluator banners and copyable reviewed-answer panels. Home now leads to Start assessment through signup/login. Legacy /demo/ endpoints return 404 by default, including POST reset; legacy data and isolation code are retained for compatibility, with old backend tests explicitly opting in. Existing student records are untouched. Offline historical results are accurately labeled Offline evaluation rather than relabeled as live. Staff-only fixture metrics remain explicitly synthetic.
+
+74 application tests passed in 5.999s, including new assertions for unavailable public demo routes and clean navigation. Retired the obsolete recruiter browser journey; retained student desktop/mobile and staff Lab checks. Hosting is paused while this UI change is completed. Use /practice/ instead of historical /demo/ links in older documentation. No API calls were made.
+
+Browser verification: both remaining desktop/mobile checks passed in 19.153s after fixing an existing wait condition that mistakenly matched the login next=/lab/ URL before navigation finished. The first run had one browser timing error. System checks passed.

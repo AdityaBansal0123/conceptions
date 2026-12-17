@@ -2,6 +2,8 @@
 
 Measuring understanding beyond correct answers.
 
+**Current interface:** open `/` or `/practice/` and sign in. The public recruiter demo has been removed. Older phase reports and demo scripts below are historical; `/demo/` now returns 404.
+
 ## Current live provider: Groq
 
 Groq is now the default live provider, using `openai/gpt-oss-120b` unless GROQ_MODEL overrides it. Earlier phase reports mentioning Gemini are historical. Offline mode remains the default evaluation mode, and `/demo/` always stays offline. Live Groq verification and model-quality measurements are pending credentials and an approved call limit. Synthetic benchmark labels remain unreviewed.
@@ -398,3 +400,10 @@ User requested hosting on existing GitHub/Render/Neon free accounts. No account 
 Prepared render.yaml (explicit free plan), build.sh, start.sh, config/render.py, Neon DATABASE_URL support and pinned WhiteNoise/dj-database-url dependencies. PostgreSQL TLS is verify-full; secrets remain environment-only. Static collection passed; deploy checks reported only the existing two HSTS policy warnings. All 72 tests passed in 5.850s after these changes. Actual PostgreSQL connectivity and hosted behavior remain unverified.
 
 IMPORTANT: the prepared free build uses v2-baseline and excludes embedding dependencies to avoid claiming the untested Sentence Transformers stack fits 512 MB. It is a proposed reduced deployment, not full RAG hosting. Local retrieval remains unchanged. Resolve this scope difference before publishing. Once connected, select a repository and Neon Free project, configure the private database URL/Groq key/cumulative call budget, then apply the free Render blueprint. Do not upload .env, SQLite databases, var/, virtual environments or artifacts. Render free has no interactive shell: staff creation can use a trusted local process configured against the target Neon database. No default staff credential is supplied.
+
+
+## Clean application interface
+
+User requested: "first of all you have remove the demo things from this application i just want clean application". Removed public recruiter navigation, repeated evaluator banners and copyable reviewed-answer panels. Home now leads to Start assessment through signup/login. Legacy /demo/ endpoints return 404 by default, including POST reset; legacy data and isolation code are retained for compatibility, with old backend tests explicitly opting in. Existing student records are untouched. Offline historical results are accurately labeled Offline evaluation rather than relabeled as live. Staff-only fixture metrics remain explicitly synthetic.
+
+74 application tests passed in 5.999s, including new assertions for unavailable public demo routes and clean navigation. Retired the obsolete recruiter browser journey; retained student desktop/mobile and staff Lab checks. Hosting is paused while this UI change is completed. Use /practice/ instead of historical /demo/ links in older documentation. No API calls were made.

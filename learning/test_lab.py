@@ -68,7 +68,7 @@ class BenchmarkMetricTests(SimpleTestCase):
             self.assertFalse(audit()['passed'])
 
 
-@override_settings(CONCEPTLENS_PROVIDER='gemini', GEMINI_API_KEY='', GEMINI_MODEL='', CONCEPTLENS_LIVE_CALL_BUDGET=0)
+@override_settings(CONCEPTLENS_ENABLE_LEGACY_DEMO=True, CONCEPTLENS_PROVIDER='gemini', GEMINI_API_KEY='', GEMINI_MODEL='', CONCEPTLENS_LIVE_CALL_BUDGET=0)
 class LabTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -137,7 +137,7 @@ class LabTests(TestCase):
                 call_command('compare_rag', benchmark='heldout', fixture=True, output=str(path), stdout=StringIO())
 
 
-@override_settings(CONCEPTLENS_PROVIDER='gemini', GEMINI_API_KEY='fake-test-key', GEMINI_MODEL='test-model', CONCEPTLENS_LIVE_CALL_BUDGET=100)
+@override_settings(CONCEPTLENS_ENABLE_LEGACY_DEMO=True, CONCEPTLENS_PROVIDER='gemini', GEMINI_API_KEY='fake-test-key', GEMINI_MODEL='test-model', CONCEPTLENS_LIVE_CALL_BUDGET=100)
 class FreezeTests(TestCase):
     def setUp(self):
         self.index = patch('ai.benchmark_runner.index_snapshot', return_value={'status':'available','manifest_hash':'test-index'})
@@ -214,7 +214,7 @@ class FreezeTests(TestCase):
         self.assertEqual(run.report['results'], {})
         self.assertEqual(run.report['rows']['baseline'][0]['error'], 'provider_model_version_drift')
 
-    @override_settings(CONCEPTLENS_PROVIDER='gemini', CONCEPTLENS_LIVE_CALL_BUDGET=0)
+    @override_settings(CONCEPTLENS_ENABLE_LEGACY_DEMO=True, CONCEPTLENS_PROVIDER='gemini', CONCEPTLENS_LIVE_CALL_BUDGET=0)
     def test_unapproved_budget_keeps_run_pending(self):
         run = run_benchmark(live=True)
         self.assertEqual(run.status, 'pending')

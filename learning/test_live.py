@@ -56,7 +56,7 @@ class LiveTests(TestCase):
         self.assertEqual(attempt.evaluation.provenance['model_id'], 'test-model')
         self.assertEqual(attempt.evaluation.provenance['model_version'], 'mock-model-version')
         self.assertContains(self.client.get(f'/attempts/{attempt.pk}/'), 'Live Gemini')
-        self.assertNotContains(self.client.get(f'/attempts/{attempt.pk}/'), 'Deterministic demo evaluator')
+        self.assertNotContains(self.client.get(f'/attempts/{attempt.pk}/'), 'Offline evaluator')
         self.client.post('/practice/', data)
         self.assertEqual(Attempt.objects.count(), 1)
         self.assertEqual(request.await_count, 1)
@@ -230,5 +230,5 @@ class LiveTests(TestCase):
         page = self.client.get('/practice/')
         response = self.client.post('/practice/', {'submission_token': page.context['form'].initial['submission_token'],
                                                   'answer': 'Yes', 'reasoning': WRONG})
-        self.assertContains(self.client.get(response.url), 'Offline demo')
+        self.assertContains(self.client.get(response.url), 'Offline evaluation')
         request.assert_not_called()

@@ -24,6 +24,8 @@ def flow_access(view):
     @wraps(view)
     def wrapped(request, *args, demo=False, **kwargs):
         if demo:
+            if not settings.CONCEPTLENS_ENABLE_LEGACY_DEMO:
+                raise Http404
             session_id = request.session.get('conceptlens_demo')
             request.demo_session = DemoSession.objects.filter(pk=session_id).first() if session_id else None
             if not request.demo_session:
@@ -44,6 +46,8 @@ def owned_attempts(request, demo=False):
 
 @require_http_methods(['GET', 'POST'])
 def demo_start(request):
+    if not settings.CONCEPTLENS_ENABLE_LEGACY_DEMO:
+        raise Http404
     if request.method == 'POST':
         if not Question.objects.filter(slug='accuracy-v2').exists():
             return render(request, 'learning/unavailable.html', status=503)
@@ -56,6 +60,8 @@ def demo_start(request):
 
 @require_POST
 def demo_reset(request):
+    if not settings.CONCEPTLENS_ENABLE_LEGACY_DEMO:
+        raise Http404
     session_id = request.session.pop('conceptlens_demo', None)
     if session_id:
         DemoSession.objects.filter(pk=session_id).delete()

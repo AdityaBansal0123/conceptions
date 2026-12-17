@@ -49,3 +49,6 @@ CONCEPTLENS_INDEX_DIR = BASE_DIR / 'var' / 'knowledge_index'
 CONCEPTLENS_PROVIDER = os.environ.get('CONCEPTLENS_PROVIDER', 'groq')
 GROQ_API_KEY = os.environ.get('GROQ_API_KEY', '')
 GROQ_MODEL = os.environ.get('GROQ_MODEL', 'openai/gpt-oss-120b')
+
+# Legacy recruiter routes are disabled in the application.
+CONCEPTLENS_ENABLE_LEGACY_DEMO = False

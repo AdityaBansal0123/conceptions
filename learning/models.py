@@ -32,7 +32,7 @@ class Attempt(models.Model):
     provider = models.CharField(max_length=12, default='gemini')
 
     def get_evaluation_mode_display(self):
-        return 'Offline demo' if self.evaluation_mode == 'offline' else 'Live ' + self.provider.title()
+        return 'Offline evaluation' if self.evaluation_mode == 'offline' else 'Live ' + self.provider.title()
 
     student = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.CASCADE)
     demo_session = models.ForeignKey(DemoSession, null=True, blank=True, on_delete=models.CASCADE)

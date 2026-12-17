@@ -9,7 +9,7 @@ from learning.demo_content import WRONG, TRANSFER_SOUND, TRANSFER_WRONG
 from learning.progress import PRACTICE, FOLLOWUP, INSUFFICIENT
 
 
-@override_settings(CONCEPTLENS_EVALUATOR='offline')
+@override_settings(CONCEPTLENS_ENABLE_LEGACY_DEMO=True, CONCEPTLENS_EVALUATOR='offline')
 class ProgressTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -109,7 +109,7 @@ class ProgressTests(TestCase):
         self.assertEqual(self.client.get('/progress/').status_code, 302)
         self.assertEqual(self.client.get('/dashboard/').status_code, 302)
 
-    @override_settings(CONCEPTLENS_EVALUATOR='live', CONCEPTLENS_PROMPT_VERSION='v2-rag')
+    @override_settings(CONCEPTLENS_ENABLE_LEGACY_DEMO=True, CONCEPTLENS_EVALUATOR='live', CONCEPTLENS_PROMPT_VERSION='v2-rag')
     @patch('learning.services.evaluate_live')
     @patch('learning.services.retrieve')
     def test_guest_demo_full_journey_without_signup_or_api(self, retrieval, live):
@@ -127,7 +127,7 @@ class ProgressTests(TestCase):
         self.assertEqual(self.progress_row(guest, '/demo/progress/')['status'], FOLLOWUP)
         self.assertEqual(get_user_model().objects.count(), user_count)
         self.assertEqual(len(guest.get('/demo/history/').context['page']), 2)
-        self.assertContains(guest.get('/demo/dashboard/'), 'Offline recruiter demo')
+        self.assertContains(guest.get('/demo/dashboard/'), 'Recent attempts')
         self.assertEqual(Attempt.objects.filter(demo_session=initial.demo_session).count(), 2)
         self.assertEqual(self.client.get('/history/').context['page'].paginator.count, 0)
         live.assert_not_called()

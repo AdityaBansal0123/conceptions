@@ -35,7 +35,7 @@ class AssessmentTests(TestCase):
         self.assertEqual(attempt.evaluation.evidence_quote, WRONG)
         response = self.client.get(reverse('result', args=[attempt.pk]))
         self.assertContains(response, '0/5 = 0%')
-        self.assertContains(response, 'Deterministic demo evaluator')
+        self.assertContains(response, 'Offline evaluator')
 
     def test_sound_case(self):
         attempt, _ = self.submit(reasoning=SOUND)
