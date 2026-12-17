@@ -589,3 +589,8 @@ IMPORTANT: the prepared free build uses v2-baseline and excludes embedding depen
 ## GitHub upload preparation
 
 User confirmed the project was not uploaded to GitHub. Initialized a local main-branch Git repository, added environment/database/log exclusions and LF rules for deployment scripts. Scanned 116 candidate files for common provider tokens/private keys with no findings; confirmed .env, database, artifacts, var and virtual environments are ignored. No remote configured and nothing uploaded. A private empty GitHub repository URL is needed to continue.
+
+
+## GitHub publication
+
+User supplied https://github.com/AdityaBansal0123/conceptions. Verified the remote had no refs, connected origin, committed the 116 reviewed files using an explicit Codex commit identity because no local author identity was configured, and successfully pushed main. Secrets/local databases/generated runtime artifacts were excluded. GitHub publication succeeded; Render/Neon hosting has not occurred and remains blocked on account access/private database configuration.
