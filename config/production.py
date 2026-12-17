@@ -21,6 +21,8 @@ else:
         'PASSWORD': os.environ['PGPASSWORD'], 'HOST': os.environ['PGHOST'],
         'PORT': os.environ.get('PGPORT', '5432'), 'CONN_MAX_AGE': 60,
         'OPTIONS': {'sslmode': os.environ.get('PGSSLMODE', 'verify-full')}}}
+import certifi
+DATABASES['default'].setdefault('OPTIONS', {})['sslrootcert'] = certifi.where()
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 SECURE_SSL_REDIRECT = True
 SESSION_COOKIE_SECURE = True
