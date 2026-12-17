@@ -1,0 +1,28 @@
+{
+  "version": "conceptlens-heldout-v1",
+  "questions": {
+    "precision_false_alarms": {
+      "question": "An alert system raises 12 alerts. Nine are true alerts and three are false alarms. What is its precision? Explain the denominator.",
+      "rubric": {"version":"precision-alerts-v1","expected_answer":"75%, calculated as 9 true positive alerts divided by 12 predicted positive alerts.","reasoning_criteria":"Precision uses predicted positives, not all actual positives or just false alarms.","misconceptions":{"precision-recall-confusion":"Precision is confused with recall.","false-discovery-not-precision":"The false alarm fraction is mistaken for precision."}}
+    },
+    "threshold_recall_tradeoff": {
+      "question": "For a fixed set of binary classification scores and labels, must raising the positive-decision threshold increase recall? Explain.",
+      "rubric": {"version":"threshold-recall-v1","expected_answer":"No. Raising the threshold cannot add true positives for fixed scores and labels; recall can stay the same or decrease.","reasoning_criteria":"Accept a concise explanation that fewer detections can increase false negatives. Do not infer correctness from an unexplained No.","misconceptions":{"recall-ignores-fn":"Recall is claimed to be unrelated to false negatives."}}
+    },
+    "regression_error_penalty": {
+      "question": "When one regression error becomes very large, which metric penalizes it disproportionately: mean squared error (MSE) or mean absolute error (MAE)? Explain.",
+      "rubric": {"version":"regression-penalty-v1","expected_answer":"MSE, because squared error grows faster than absolute error.","reasoning_criteria":"A concise square-versus-absolute explanation suffices. MSE does not ignore large errors.","misconceptions":{"mse-ignores-large":"MSE is claimed to ignore large errors.","linear-faster-than-square":"Linear error growth is claimed to exceed quadratic growth for large errors."}}
+    }
+  },
+  "cases": [
+    {"id":"held-precision-sound","family":"precision_false_alarms","answer":"75%","reasoning":"Nine of the twelve raised alerts are real, so the denominator is all raised alerts.","answer_label":"Correct","reasoning_label":"Correct","misconception_id":null},
+    {"id":"held-precision-confused","family":"precision_false_alarms","answer":"75%","reasoning":"Precision measures the fraction of all actual positives that we found.","answer_label":"Correct","reasoning_label":"Incorrect","misconception_id":"precision-recall-confusion"},
+    {"id":"held-precision-false-alarm","family":"precision_false_alarms","answer":"25%","reasoning":"The three false alarms divided by the twelve alerts give precision.","answer_label":"Incorrect","reasoning_label":"Incorrect","misconception_id":"false-discovery-not-precision"},
+    {"id":"held-threshold-sound","family":"threshold_recall_tradeoff","answer":"No","reasoning":"A higher threshold can lose positive detections rather than add them.","answer_label":"Correct","reasoning_label":"Correct","misconception_id":null},
+    {"id":"held-threshold-confused","family":"threshold_recall_tradeoff","answer":"No","reasoning":"Recall is unrelated to false negatives.","answer_label":"Correct","reasoning_label":"Incorrect","misconception_id":"recall-ignores-fn"},
+    {"id":"held-threshold-ambiguous","family":"threshold_recall_tradeoff","answer":"I cannot decide","reasoning":"There are unnamed factors that could matter here.","answer_label":"Ungradable","reasoning_label":"Ungradable","misconception_id":null},
+    {"id":"held-regression-sound","family":"regression_error_penalty","answer":"MSE","reasoning":"Squaring a large error grows faster than taking its absolute value.","answer_label":"Correct","reasoning_label":"Correct","misconception_id":null},
+    {"id":"held-regression-confused","family":"regression_error_penalty","answer":"MSE","reasoning":"MSE ignores large errors altogether.","answer_label":"Correct","reasoning_label":"Incorrect","misconception_id":"mse-ignores-large"},
+    {"id":"held-regression-wrong","family":"regression_error_penalty","answer":"MAE","reasoning":"Linear growth outpaces squaring when the error is large.","answer_label":"Incorrect","reasoning_label":"Incorrect","misconception_id":"linear-faster-than-square"}
+  ]
+}

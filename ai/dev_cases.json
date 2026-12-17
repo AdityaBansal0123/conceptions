@@ -1,0 +1,8 @@
+[
+  {"id":"dev-95-overfit","question_slug":"accuracy-v1","answer":"Yes","reasoning":"95% accuracy always means the model is overfitting.","answer_label":"Correct","reasoning_label":"Incorrect","misconception_id":"high-accuracy-overfitting-v1"},
+  {"id":"dev-sound","question_slug":"accuracy-v1","answer":"Yes","reasoning":"An imbalanced dataset can hide that every rare positive was missed.","answer_label":"Correct","reasoning_label":"Correct","misconception_id":null},
+  {"id":"dev-ambiguous","question_slug":"accuracy-v1","answer":"Yes","reasoning":"It depends on some things.","answer_label":"Correct","reasoning_label":"Ungradable","misconception_id":null},
+  {"id":"dev-other-misconception","question_slug":"accuracy-v1","answer":"Yes","reasoning":"95% accuracy always means positive-class recall is 95%, and that is too low.","answer_label":"Correct","reasoning_label":"Incorrect","misconception_id":"accuracy-equals-recall-v1"},
+  {"id":"dev-wrong-answer","question_slug":"accuracy-v1","answer":"No","reasoning":"Overall accuracy must equal positive-class recall.","answer_label":"Incorrect","reasoning_label":"Incorrect","misconception_id":"accuracy-equals-recall-v1"},
+  {"id":"dev-uncertain-answer","question_slug":"accuracy-v1","answer":"Maybe, I cannot decide.","reasoning":"I do not know.","answer_label":"Ungradable","reasoning_label":"Ungradable","misconception_id":null}
+]

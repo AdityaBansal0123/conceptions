@@ -1,0 +1,29 @@
+{
+  "description": "Handwritten provider-response fixtures for software verification only. Not model predictions; not used for selection or held-out evaluation.",
+  "cases": {
+    "dev-95-overfit": {
+      "baseline": {"answer_label":"Correct","reasoning_label":"Incorrect","misconception_id":"high-accuracy-overfitting-v1","evidence_quote":"95% accuracy always means the model is overfitting.","feedback":"High accuracy alone does not prove overfitting.","cited_passage_ids":[]},
+      "selected": {"answer_label":"Correct","reasoning_label":"Correct","misconception_id":null,"evidence_quote":"","feedback":"Intentionally incorrect fixture judgment to exercise failure reporting.","cited_passage_ids":[]}
+    },
+    "dev-sound": {
+      "baseline": {"answer_label":"Correct","reasoning_label":"Incorrect","misconception_id":null,"evidence_quote":"","feedback":"Intentionally incorrect fixture label.","cited_passage_ids":[]},
+      "selected": {"answer_label":"Correct","reasoning_label":"Correct","misconception_id":null,"evidence_quote":"","feedback":"The explanation identifies a minority-class failure.","cited_passage_ids":[]}
+    },
+    "dev-ambiguous": {
+      "baseline": {"fixture_invalid_raw":"not JSON"},
+      "selected": {"answer_label":"Correct","reasoning_label":"Ungradable","misconception_id":null,"evidence_quote":"","feedback":"There is not enough explanation to judge the reasoning.","cited_passage_ids":[]}
+    },
+    "dev-other-misconception": {
+      "baseline": {"answer_label":"Correct","reasoning_label":"Incorrect","misconception_id":"accuracy-equals-recall-v1","evidence_quote":"95% accuracy always means positive-class recall is 95%","feedback":"Accuracy and recall have different denominators.","cited_passage_ids":[]},
+      "selected": {"answer_label":"Correct","reasoning_label":"Incorrect","misconception_id":"accuracy-equals-recall-v1","evidence_quote":"95% accuracy always means positive-class recall is 95%","feedback":"Accuracy and recall have different denominators.","cited_passage_ids":[]}
+    },
+    "dev-wrong-answer": {
+      "baseline": {"answer_label":"Incorrect","reasoning_label":"Incorrect","misconception_id":"accuracy-equals-recall-v1","evidence_quote":"Overall accuracy must equal positive-class recall.","feedback":"Accuracy does not necessarily equal recall.","cited_passage_ids":[]},
+      "selected": {"answer_label":"Correct","reasoning_label":"Incorrect","misconception_id":null,"evidence_quote":"","feedback":"Intentionally incorrect answer label to exercise false-positive counts.","cited_passage_ids":[]}
+    },
+    "dev-uncertain-answer": {
+      "baseline": {"fixture_error":"TimeoutError"},
+      "selected": {"answer_label":"Ungradable","reasoning_label":"Ungradable","misconception_id":null,"evidence_quote":"","feedback":"Neither part is specific enough to assess.","cited_passage_ids":[]}
+    }
+  }
+}

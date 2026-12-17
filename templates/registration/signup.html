@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block title %}Sign up · ConceptLens{% endblock %}{% block content %}<section class="card"><h1>Create your account</h1><p>Choose a username and password. After signing up, log in to start.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button>Create account</button></form></section>{% endblock %}

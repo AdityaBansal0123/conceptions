@@ -1,0 +1,22 @@
+{
+  "status": "pending",
+  "kind": "development pilot; not held-out evaluation",
+  "created_at": "2026-12-16T05:43:53.210643+00:00",
+  "case_count": 6,
+  "planned_calls": 12,
+  "dataset_hash": "8677a1273a5de02012ac54d756446eafc021e519d553ca6f1c81dd356cc479cf",
+  "model_id": "",
+  "generation_settings": {
+    "temperature": 0,
+    "maxOutputTokens": 2048,
+    "candidateCount": 1
+  },
+  "schema_hash": "4babcb3567b95f9ad711a0e169eda3b16b1c2769930b3c52e3dd1a43a8221263",
+  "rubric_hash": "83181aca787b423fa59fb3fed59c29016762f6e608847c033369a570fcdd82b3",
+  "prompt_hashes": {
+    "v1": "57526eaa1543dfe0443f2e16c312645af04721e830bf7a4819417e1657824a13",
+    "v2": "37555bc0b2b696f3853f9568e644291075e44527fbc0b26cc1676e7ba6d636e4"
+  },
+  "results": {},
+  "reason": "credentials_or_model_missing"
+}

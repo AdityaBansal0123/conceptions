@@ -1,0 +1,19 @@
+{
+  "dataset_version": "conceptlens-synthetic-v1",
+  "label_provenance": "Project-authored synthetic cases and rubric-based labels; authored by the coding assistant, not observed student data.",
+  "second_reviewer_checked": false,
+  "development_family": "majority_class_accuracy",
+  "teaching_question_families": {
+    "accuracy-v1": "majority_class_accuracy",
+    "accuracy-v2": "majority_class_accuracy",
+    "positive-recall-v1": "majority_class_accuracy",
+    "factory-recall-v1": "majority_class_accuracy"
+  },
+  "few_shot_families": {
+    "shot-validation-gap": "validation_gap_interpretation",
+    "shot-split": "test_set_purpose"
+  },
+  "heldout_families": ["precision_false_alarms", "threshold_recall_tradeoff", "regression_error_penalty"],
+  "selection_rule": "Choose between v2-baseline and v2-rag using the higher mean of answer and reasoning macro F1 on a completed real development run; ties choose v2-baseline. Require at least one valid prediction per arm. Never select using fixtures or held-out results.",
+  "limitations": "Six development responses share one family. Nine held-out responses span only three new families. Family assignment is manual, without independent review. Exact-string checks cannot prove semantic independence. Treat results as a small synthetic pilot."
+}

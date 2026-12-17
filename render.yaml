@@ -1,0 +1,30 @@
+# Free baseline deployment; local embedding RAG is not included in this memory-limited build.
+services:
+  - type: web
+    name: conceptlens
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: bash start.sh
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.12
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.render
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: CONCEPTLENS_PROVIDER
+        value: groq
+      - key: CONCEPTLENS_EVALUATOR
+        value: live
+      - key: CONCEPTLENS_PROMPT_VERSION
+        value: v2-baseline
+      - key: CONCEPTLENS_LIVE_CALL_BUDGET
+        sync: false

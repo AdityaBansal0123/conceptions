@@ -1,0 +1,6 @@
+[
+  {"id":"retrieval-accuracy","question":"Can a machine learning model with 95% accuracy still be a poor model?","relevant_ids":["cl-imbalance-v1","cl-recall-v1"],"note":"Minimum teaching context for the reviewed class-imbalance counterexample; other passages can also be useful."},
+  {"id":"retrieval-recall","question":"What fraction of actual positive cases does a classifier detect?","relevant_ids":["cl-recall-v1"]},
+  {"id":"retrieval-precision","question":"How many predicted positives are truly positive, and how do false positives affect this metric?","relevant_ids":["cl-precision-v1"]},
+  {"id":"retrieval-generalization","question":"Why can performance on training examples differ from performance on new unseen examples?","relevant_ids":["cl-overfitting-v1","cl-generalization-v1"]}
+]

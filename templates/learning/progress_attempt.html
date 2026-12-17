@@ -1,0 +1,3 @@
+{% if item %}<p><a href="{% url result_route item.pk %}">Attempt {{ item.pk }}</a></p><p>{{ item.question.text }}</p><p><strong>Final answer:</strong> {{ item.answer }}</p><p><strong>Reasoning:</strong> {{ item.reasoning }}</p>
+{% if item.status == 'complete' %}<p><strong>Answer judgment:</strong> {{ item.evaluation.answer_label }}</p><p><strong>Reasoning judgment:</strong> {{ item.evaluation.reasoning_label }}</p>{% else %}<p>Evaluation {{ item.get_status_display|lower }}. It has not changed your progress.</p>{% endif %}
+{% else %}<p>No follow-up submitted yet.</p>{% endif %}

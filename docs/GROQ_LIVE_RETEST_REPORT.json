@@ -1,0 +1,315 @@
+{
+  "kind": "authorized live smoke retest, not benchmark",
+  "model": "openai/gpt-oss-120b",
+  "previous_calls": 10,
+  "additional_allowance": 5,
+  "cases": [
+    {
+      "case": "canonical",
+      "expected": [
+        "Correct",
+        "Incorrect"
+      ],
+      "status": "validated",
+      "actual": [
+        "Correct",
+        "Incorrect"
+      ],
+      "feedback": "Your answer \"Yes\" is correct, but the reasoning is inaccurate. High accuracy does not automatically imply overfitting; it can be misleading for many reasons such as class imbalance or inappropriate metrics. One high accuracy alone is not sufficient evidence of overfitting [cl-overfitting-v1].",
+      "citations": [
+        "cl-overfitting-v1"
+      ],
+      "quote": "95% accuracy always means the model is overfitting",
+      "prompt_hash": "37d6c4ff90b71b18ade69b38caa1a9e415c84f1b04b0ba7582aab036ea80b928",
+      "generation_settings": {
+        "temperature": 0,
+        "max_completion_tokens": 2048,
+        "n": 1,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "assessment",
+            "strict": true,
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "answer_label": {
+                  "enum": [
+                    "Correct",
+                    "Incorrect",
+                    "Ungradable"
+                  ],
+                  "title": "Answer Label",
+                  "type": "string"
+                },
+                "reasoning_label": {
+                  "enum": [
+                    "Correct",
+                    "Incorrect",
+                    "Ungradable"
+                  ],
+                  "title": "Reasoning Label",
+                  "type": "string"
+                },
+                "misconception_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Misconception Id"
+                },
+                "evidence_quote": {
+                  "maxLength": 3000,
+                  "title": "Evidence Quote",
+                  "type": "string"
+                },
+                "feedback": {
+                  "maxLength": 1200,
+                  "minLength": 1,
+                  "title": "Feedback",
+                  "type": "string"
+                },
+                "cited_passage_ids": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 6,
+                  "title": "Cited Passage Ids",
+                  "type": "array"
+                }
+              },
+              "required": [
+                "answer_label",
+                "reasoning_label",
+                "misconception_id",
+                "evidence_quote",
+                "feedback",
+                "cited_passage_ids"
+              ],
+              "title": "CitedJudgment",
+              "type": "object"
+            }
+          }
+        }
+      },
+      "matches_expected": true,
+      "latency_ms": 11390
+    },
+    {
+      "case": "sound",
+      "expected": [
+        "Correct",
+        "Correct"
+      ],
+      "status": "validated",
+      "actual": [
+        "Correct",
+        "Correct"
+      ],
+      "feedback": "Your answer and reasoning are correct: high accuracy can be misleading when the data are imbalanced, as a model that always predicts the negative class can achieve high accuracy but zero recall. [cl-imbalance-v1] [cl-recall-v1]",
+      "citations": [
+        "cl-imbalance-v1",
+        "cl-recall-v1"
+      ],
+      "quote": "",
+      "prompt_hash": "37d6c4ff90b71b18ade69b38caa1a9e415c84f1b04b0ba7582aab036ea80b928",
+      "generation_settings": {
+        "temperature": 0,
+        "max_completion_tokens": 2048,
+        "n": 1,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "assessment",
+            "strict": true,
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "answer_label": {
+                  "enum": [
+                    "Correct",
+                    "Incorrect",
+                    "Ungradable"
+                  ],
+                  "title": "Answer Label",
+                  "type": "string"
+                },
+                "reasoning_label": {
+                  "enum": [
+                    "Correct",
+                    "Incorrect",
+                    "Ungradable"
+                  ],
+                  "title": "Reasoning Label",
+                  "type": "string"
+                },
+                "misconception_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Misconception Id"
+                },
+                "evidence_quote": {
+                  "maxLength": 3000,
+                  "title": "Evidence Quote",
+                  "type": "string"
+                },
+                "feedback": {
+                  "maxLength": 1200,
+                  "minLength": 1,
+                  "title": "Feedback",
+                  "type": "string"
+                },
+                "cited_passage_ids": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 6,
+                  "title": "Cited Passage Ids",
+                  "type": "array"
+                }
+              },
+              "required": [
+                "answer_label",
+                "reasoning_label",
+                "misconception_id",
+                "evidence_quote",
+                "feedback",
+                "cited_passage_ids"
+              ],
+              "title": "CitedJudgment",
+              "type": "object"
+            }
+          }
+        }
+      },
+      "matches_expected": true,
+      "latency_ms": 2506
+    },
+    {
+      "case": "uncertain",
+      "expected": [
+        "Ungradable",
+        "Ungradable"
+      ],
+      "status": "validated",
+      "actual": [
+        "Ungradable",
+        "Ungradable"
+      ],
+      "feedback": "Your answer \"Maybe\" and reasoning \"I am not sure\" are uncertain. The question expects a clear answer \u2013 the correct response is \"Yes,\" because high accuracy alone does not guarantee a useful model. Provide a brief reason, such as class imbalance or misleading accuracy, to earn full credit.",
+      "citations": [],
+      "quote": "",
+      "prompt_hash": "37d6c4ff90b71b18ade69b38caa1a9e415c84f1b04b0ba7582aab036ea80b928",
+      "generation_settings": {
+        "temperature": 0,
+        "max_completion_tokens": 2048,
+        "n": 1,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "assessment",
+            "strict": true,
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "answer_label": {
+                  "enum": [
+                    "Correct",
+                    "Incorrect",
+                    "Ungradable"
+                  ],
+                  "title": "Answer Label",
+                  "type": "string"
+                },
+                "reasoning_label": {
+                  "enum": [
+                    "Correct",
+                    "Incorrect",
+                    "Ungradable"
+                  ],
+                  "title": "Reasoning Label",
+                  "type": "string"
+                },
+                "misconception_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Misconception Id"
+                },
+                "evidence_quote": {
+                  "maxLength": 3000,
+                  "title": "Evidence Quote",
+                  "type": "string"
+                },
+                "feedback": {
+                  "maxLength": 1200,
+                  "minLength": 1,
+                  "title": "Feedback",
+                  "type": "string"
+                },
+                "cited_passage_ids": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 6,
+                  "title": "Cited Passage Ids",
+                  "type": "array"
+                }
+              },
+              "required": [
+                "answer_label",
+                "reasoning_label",
+                "misconception_id",
+                "evidence_quote",
+                "feedback",
+                "cited_passage_ids"
+              ],
+              "title": "CitedJudgment",
+              "type": "object"
+            }
+          }
+        }
+      },
+      "matches_expected": true,
+      "latency_ms": 1795
+    },
+    {
+      "case": "followup",
+      "expected": [
+        "Correct",
+        "Correct"
+      ],
+      "status": "failed",
+      "error_type": "HTTPStatusError",
+      "http_status": 429,
+      "latency_ms": 295
+    }
+  ],
+  "total_reserved_calls": 15,
+  "final_retry": {
+    "case": "followup_retry_after_wait",
+    "status": "complete",
+    "failure_code": "",
+    "actual": [
+      "Correct",
+      "Correct"
+    ],
+    "feedback": "Your answer correctly gives a recall of 0%, and your explanation correctly notes that the detector misses all faulty items and that overall accuracy alone cannot demonstrate overfitting without comparing training and unseen data.",
+    "citations": []
+  }
+}

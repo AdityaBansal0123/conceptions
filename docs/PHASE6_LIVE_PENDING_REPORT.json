@@ -1,0 +1,195 @@
+{
+  "origin": "live",
+  "split": "development",
+  "status": "pending",
+  "created_at": "2026-12-16T17:46:09.771771+00:00",
+  "metadata": {
+    "files": {
+      "ai/dev_cases.json": "8677a1273a5de02012ac54d756446eafc021e519d553ca6f1c81dd356cc479cf",
+      "ai/benchmarks/heldout_v1.json": "ce60b2bd223a8a9fa2ae2e40f367c2dfb01fb89bd67106eb1e65602255ee2f1e",
+      "ai/benchmarks/families_v1.json": "9454ffe825509f54188a6d5e33e112f84ab308bd03ff21239beaafb2b48638ee",
+      "ai/rubrics.py": "50db262b166ecab4456bb3a74ef81171acdaa252392d62eb9657a71cd5842e68",
+      "ai/benchmark_data.py": "949e2efed67c5497255965d1636e77f8dba7049c7d004eb01f109354abaf8dfc",
+      "ai/benchmark_runner.py": "7ad158e94b636ff59830ffca453edc30a7ba708646d8214d3c51498f6591570c",
+      "ai/metrics.py": "1b6053efd62a27876efcffca7a3bb05f3cebc321fe9b06faaaa9aa8dea075a40",
+      "ai/gemini.py": "e4facc45db978c28646c1cc4d48681dcaaad2179699bf03f1c8bef2da0aac274",
+      "ai/schemas.py": "be20404024ee815c98a5e6ac0035cfd34f7302c10400dd22325aad272f4e7d77",
+      "ai/retrieval.py": "0cfc7e5bcb4acc861921b1d361a08e5444c1f3b662aea58fd1806e8c0b56d281",
+      "knowledge/passages.json": "8b942d2438f8da56d6ab96d8d1c2150a6531a6ab3cf3b964f944c18b624fbbaf",
+      "ai/prompts/v2_examples.json": "17a3ecb3d86051e11433a761ec96d4475a4796b022fe34e51eb52bac1d005d25",
+      "ai/prompts/v2-baseline.txt": "e21783017502e4db0379866e22082f7e7aed7a8dafeecd9565c3e7c214a8afdc",
+      "ai/prompts/v2-rag.txt": "e21783017502e4db0379866e22082f7e7aed7a8dafeecd9565c3e7c214a8afdc",
+      "requirements.txt": "b993ef97d783dddce7af8eea2da12d39000adabec228809f7efa82340665866b",
+      "requirements-retrieval.txt": "906d7a9935d213097ff60a9cdf33ae17b1ff32a56c67a90e0ec638a9a2621819"
+    },
+    "packages": {
+      "pydantic": "2.14.4",
+      "httpx": "0.29.0",
+      "sentence-transformers": "6.3.0",
+      "faiss-cpu": "1.16.1",
+      "torch": "2.15.0",
+      "numpy": "2.5.5",
+      "transformers": "5.27.1",
+      "huggingface-hub": "2.7.0"
+    },
+    "dataset_version": "conceptlens-synthetic-v1",
+    "model_id": "",
+    "settings": {
+      "temperature": 0,
+      "maxOutputTokens": 2048,
+      "candidateCount": 1
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "answer_label": {
+          "enum": [
+            "Correct",
+            "Incorrect",
+            "Ungradable"
+          ],
+          "title": "Answer Label",
+          "type": "string"
+        },
+        "reasoning_label": {
+          "enum": [
+            "Correct",
+            "Incorrect",
+            "Ungradable"
+          ],
+          "title": "Reasoning Label",
+          "type": "string"
+        },
+        "misconception_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Misconception Id"
+        },
+        "evidence_quote": {
+          "maxLength": 3000,
+          "title": "Evidence Quote",
+          "type": "string"
+        },
+        "feedback": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "title": "Feedback",
+          "type": "string"
+        },
+        "cited_passage_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 6,
+          "title": "Cited Passage Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "answer_label",
+        "reasoning_label",
+        "misconception_id",
+        "evidence_quote",
+        "feedback",
+        "cited_passage_ids"
+      ],
+      "title": "CitedJudgment",
+      "type": "object"
+    },
+    "index": {
+      "status": "available",
+      "pointer": {
+        "build": "d3bd4d1c48204ffe9346f94cc4ad38c3",
+        "manifest_hash": "3a49724b30cfa131b3d10113acf9c86d5ae9e61f380f1a0d3beb74a19388c118"
+      },
+      "index_hash": "b754f496e87eb8391477ad36a4d1e110556773c8ef93302963fa44b82e4d6562",
+      "corpus_hash": "8b942d2438f8da56d6ab96d8d1c2150a6531a6ab3cf3b964f944c18b624fbbaf",
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "dimension": 384,
+      "model_files": {
+        "1_Pooling\\config.json": "bb80272f7adad76ce93073c25e18113ee66be1e91f60bcdd72aa41d05b28247e",
+        "2_Normalize\\config.json": "46465f75bf7d0b90617a5f2cf64e9489d7da46d492a33a19340821899f004881",
+        "README.md": "ec2364cdd01d3f75a50fc99d2aaee3667a3ff8dc263808b4689448a584185a34",
+        "config.json": "67b5b385882b5f2c8cf56d981e9558749709f9297bc6affe0085a149a63b1f62",
+        "config_sentence_transformers.json": "cc2143c56e846e8290ce4661a29ce110d195605a5409decdcd422862ced50f0e",
+        "model.safetensors": "1377e9af0ca0b016a9f2aa584d6fc71ab3ea6804fae21ef9fb1416e2944057ac",
+        "modules.json": "5861cc45c276c15a212ad0a21a5a8664bb8ee0f70b1857d92a7f3e94df0f5d0e",
+        "sentence_bert_config.json": "5fee3fcdc4a727fad422f0fed0c867b0921eefa9051de221521956ed42eb4c19",
+        "tokenizer.json": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c",
+        "tokenizer_config.json": "9ae1bbd92b29d9490d71ae045aa1e034336352c58d664c35cb4ac251fa85f26a"
+      },
+      "query_policy": "accuracy-topics-v1",
+      "k": 4
+    },
+    "python": "3.12.12",
+    "django": "5.2.20",
+    "configs": {
+      "baseline": "v2-baseline",
+      "candidate": "v2-rag"
+    },
+    "attribution": "RAG-only contrast: identical examples, rubric, model settings, schema and instruction text; only retrieved_passages differs."
+  },
+  "audit": {
+    "passed": true,
+    "errors": [],
+    "dataset_version": "conceptlens-synthetic-v1",
+    "development_cases": 6,
+    "development_families": 1,
+    "heldout_cases": 9,
+    "heldout_families": 3,
+    "few_shot_examples": 2,
+    "label_provenance": "Project-authored synthetic cases and rubric-based labels; authored by the coding assistant, not observed student data.",
+    "second_reviewer_checked": false,
+    "family_assignments": {
+      "dataset_version": "conceptlens-synthetic-v1",
+      "label_provenance": "Project-authored synthetic cases and rubric-based labels; authored by the coding assistant, not observed student data.",
+      "second_reviewer_checked": false,
+      "development_family": "majority_class_accuracy",
+      "teaching_question_families": {
+        "accuracy-v1": "majority_class_accuracy",
+        "accuracy-v2": "majority_class_accuracy",
+        "positive-recall-v1": "majority_class_accuracy",
+        "factory-recall-v1": "majority_class_accuracy"
+      },
+      "few_shot_families": {
+        "shot-validation-gap": "validation_gap_interpretation",
+        "shot-split": "test_set_purpose"
+      },
+      "heldout_families": [
+        "precision_false_alarms",
+        "threshold_recall_tradeoff",
+        "regression_error_penalty"
+      ],
+      "selection_rule": "Choose between v2-baseline and v2-rag using the higher mean of answer and reasoning macro F1 on a completed real development run; ties choose v2-baseline. Require at least one valid prediction per arm. Never select using fixtures or held-out results.",
+      "limitations": "Six development responses share one family. Nine held-out responses span only three new families. Family assignment is manual, without independent review. Exact-string checks cannot prove semantic independence. Treat results as a small synthetic pilot."
+    },
+    "corpus_passages": 6,
+    "corpus_check": "No distinctive full benchmark explanations or label fields found. Short answers and shared concepts are not treated as leakage.",
+    "limitations": "Six development responses share one family. Nine held-out responses span only three new families. Family assignment is manual, without independent review. Exact-string checks cannot prove semantic independence. Treat results as a small synthetic pilot."
+  },
+  "case_count": 6,
+  "planned_calls": 12,
+  "configs": {
+    "baseline": "v2-baseline",
+    "selected": "v2-rag"
+  },
+  "selection_status": "candidate comparison, not a final selection",
+  "latency_kind": "request plus retrieval latency",
+  "results": {},
+  "sample_failure": null,
+  "rows": {
+    "baseline": [],
+    "selected": []
+  },
+  "run_id": "959007b1-437f-4739-8140-30520358718f",
+  "freeze_id": null,
+  "comparison_design": "RAG-only contrast: identical examples, rubric, model settings, schema and instruction text; only retrieved_passages differs.",
+  "reason": "credentials_or_model_missing"
+}

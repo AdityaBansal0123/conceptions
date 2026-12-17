@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}Dashboard · ConceptLens{% endblock %}{% block content %}
+<h1>{% if is_demo %}Demo dashboard{% else %}Your dashboard{% endif %}</h1>
+<section class="card"><h2>Recommended next action</h2><a class="button" href="{{ next_action.url }}">{{ next_action.label }}</a></section>
+<section class="card"><h2>Concepts that need practice</h2><ul>{% for row in needs_practice %}<li>{{ row.concept.name }} — <a href="{% url result_route row.support.pk %}">Review supporting attempt {{ row.support.pk }}</a></li>{% empty %}<li>No evaluated misconception currently needs practice. This does not mean mastery.</li>{% endfor %}</ul>{% include 'learning/concept_table.html' %}<p><a href="{% url progress_route %}">Compare initial answers and follow-ups</a></p></section>
+<section class="card"><h2>Recent attempts</h2><ul>{% for item in recent_attempts %}<li><a href="{% url result_route item.pk %}">{% if item.parent_id %}Follow-up{% else %}Initial question{% endif %} · {{ item.created_at|date:'j M, H:i' }}</a> — {% if item.status == 'complete' %}Answer: {{ item.evaluation.answer_label }}; reasoning: {{ item.evaluation.reasoning_label }}{% else %}Evaluation {{ item.get_status_display|lower }}{% endif %}</li>{% empty %}<li>No attempts yet.</li>{% endfor %}</ul></section>
+{% endblock %}

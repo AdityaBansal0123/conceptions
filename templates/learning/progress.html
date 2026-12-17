@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}Progress · ConceptLens{% endblock %}{% block content %}
+<h1>{% if is_demo %}Demo progress{% else %}Your progress{% endif %}</h1><p>One correct follow-up is evidence on that question, not mastery. Failed evaluations and ambiguous responses do not erase earlier evidence. More varied practice is needed.</p>
+<section class="card">{% include 'learning/concept_table.html' %}</section>
+{% for pair in attempt_pairs %}<section class="card"><h2>Initial answer and follow-up</h2><p><strong>{{ pair.status }}</strong>{% if pair.support %} · <a href="{% url result_route pair.support.pk %}">Evidence: attempt {{ pair.support.pk }}</a>{% endif %}</p>
+<div class="comparison"><section><h3>Initial question</h3>{% include 'learning/progress_attempt.html' with item=pair.initial %}</section><section><h3>Follow-up scenario</h3>{% include 'learning/progress_attempt.html' with item=pair.followup %}{% if not pair.followup and pair.initial.status == 'complete' and pair.initial.question.followup_id %}<a href="{% url followup_route pair.initial.pk %}">Try the reviewed follow-up</a>{% endif %}</section></div></section>{% empty %}<p>No saved answers yet.</p>{% endfor %}
+<a class="button" href="{{ next_action.url }}">{{ next_action.label }}</a>
+{% endblock %}

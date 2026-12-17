@@ -1,0 +1,145 @@
+{
+  "status": "measured_locally",
+  "k": 4,
+  "query_count": 4,
+  "macro_recall_at_k": 1.0,
+  "relevant_hits": 6,
+  "relevant_total": 6,
+  "queries": [
+    {
+      "id": "retrieval-accuracy",
+      "question": "Can a machine learning model with 95% accuracy still be a poor model?",
+      "relevant_ids": [
+        "cl-imbalance-v1",
+        "cl-recall-v1"
+      ],
+      "note": "Minimum teaching context for the reviewed class-imbalance counterexample; other passages can also be useful.",
+      "retrieved_ids": [
+        "cl-recall-v1",
+        "cl-imbalance-v1",
+        "cl-accuracy-v1",
+        "cl-overfitting-v1"
+      ],
+      "relevant_hits": 2,
+      "recall_at_k": 1.0,
+      "scores": [
+        0.5026033520698547,
+        0.4895952045917511,
+        0.48387640714645386,
+        0.48215752840042114
+      ],
+      "provenance": {
+        "status": "retrieved",
+        "question": "Can a machine learning model with 95% accuracy still be a poor model?",
+        "query": "Can a machine learning model with 95% accuracy still be a poor model?\nEvaluation concepts: accuracy, class imbalance, precision, recall.",
+        "query_policy": "accuracy-topics-v1",
+        "k": 4,
+        "corpus_hash": "8b942d2438f8da56d6ab96d8d1c2150a6531a6ab3cf3b964f944c18b624fbbaf",
+        "manifest_hash": "3a49724b30cfa131b3d10113acf9c86d5ae9e61f380f1a0d3beb74a19388c118",
+        "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+        "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "latency_ms": 18004.79
+      }
+    },
+    {
+      "id": "retrieval-recall",
+      "question": "What fraction of actual positive cases does a classifier detect?",
+      "relevant_ids": [
+        "cl-recall-v1"
+      ],
+      "retrieved_ids": [
+        "cl-recall-v1",
+        "cl-precision-v1",
+        "cl-accuracy-v1",
+        "cl-imbalance-v1"
+      ],
+      "relevant_hits": 1,
+      "recall_at_k": 1.0,
+      "scores": [
+        0.5693206191062927,
+        0.5365474820137024,
+        0.5087862610816956,
+        0.48211562633514404
+      ],
+      "provenance": {
+        "status": "retrieved",
+        "question": "What fraction of actual positive cases does a classifier detect?",
+        "query": "What fraction of actual positive cases does a classifier detect?",
+        "query_policy": "accuracy-topics-v1",
+        "k": 4,
+        "corpus_hash": "8b942d2438f8da56d6ab96d8d1c2150a6531a6ab3cf3b964f944c18b624fbbaf",
+        "manifest_hash": "3a49724b30cfa131b3d10113acf9c86d5ae9e61f380f1a0d3beb74a19388c118",
+        "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+        "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "latency_ms": 14.37
+      }
+    },
+    {
+      "id": "retrieval-precision",
+      "question": "How many predicted positives are truly positive, and how do false positives affect this metric?",
+      "relevant_ids": [
+        "cl-precision-v1"
+      ],
+      "retrieved_ids": [
+        "cl-precision-v1",
+        "cl-recall-v1",
+        "cl-accuracy-v1",
+        "cl-imbalance-v1"
+      ],
+      "relevant_hits": 1,
+      "recall_at_k": 1.0,
+      "scores": [
+        0.541608989238739,
+        0.5230097770690918,
+        0.489470899105072,
+        0.29738131165504456
+      ],
+      "provenance": {
+        "status": "retrieved",
+        "question": "How many predicted positives are truly positive, and how do false positives affect this metric?",
+        "query": "How many predicted positives are truly positive, and how do false positives affect this metric?",
+        "query_policy": "accuracy-topics-v1",
+        "k": 4,
+        "corpus_hash": "8b942d2438f8da56d6ab96d8d1c2150a6531a6ab3cf3b964f944c18b624fbbaf",
+        "manifest_hash": "3a49724b30cfa131b3d10113acf9c86d5ae9e61f380f1a0d3beb74a19388c118",
+        "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+        "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "latency_ms": 17.33
+      }
+    },
+    {
+      "id": "retrieval-generalization",
+      "question": "Why can performance on training examples differ from performance on new unseen examples?",
+      "relevant_ids": [
+        "cl-overfitting-v1",
+        "cl-generalization-v1"
+      ],
+      "retrieved_ids": [
+        "cl-generalization-v1",
+        "cl-overfitting-v1",
+        "cl-imbalance-v1",
+        "cl-accuracy-v1"
+      ],
+      "relevant_hits": 2,
+      "recall_at_k": 1.0,
+      "scores": [
+        0.5300981998443604,
+        0.44401347637176514,
+        0.3326166570186615,
+        0.3317054510116577
+      ],
+      "provenance": {
+        "status": "retrieved",
+        "question": "Why can performance on training examples differ from performance on new unseen examples?",
+        "query": "Why can performance on training examples differ from performance on new unseen examples?",
+        "query_policy": "accuracy-topics-v1",
+        "k": 4,
+        "corpus_hash": "8b942d2438f8da56d6ab96d8d1c2150a6531a6ab3cf3b964f944c18b624fbbaf",
+        "manifest_hash": "3a49724b30cfa131b3d10113acf9c86d5ae9e61f380f1a0d3beb74a19388c118",
+        "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+        "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "latency_ms": 16.48
+      }
+    }
+  ]
+}

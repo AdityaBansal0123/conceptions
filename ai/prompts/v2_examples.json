@@ -1,0 +1,18 @@
+[
+  {
+    "id": "shot-validation-gap",
+    "question": "Does a gap between training and validation scores always prove overfitting?",
+    "answer": "No",
+    "reasoning": "Overfitting happens only in neural networks.",
+    "rubric": {"expected_answer": "No; a gap needs context, such as distribution differences or sampling noise.", "misconceptions": {"neural-only": "Only neural networks can overfit."}},
+    "output": {"answer_label": "Correct", "reasoning_label": "Incorrect", "misconception_id": "neural-only", "evidence_quote": "Overfitting happens only in neural networks.", "feedback": "The answer is correct, but many model types can overfit, including decision trees."}
+  },
+  {
+    "id": "shot-split",
+    "question": "Why keep a test set separate from training?",
+    "answer": "To assess generalization.",
+    "reasoning": "It checks performance on unseen examples.",
+    "rubric": {"expected_answer": "Estimate performance on unseen data.", "misconceptions": {}},
+    "output": {"answer_label": "Correct", "reasoning_label": "Correct", "misconception_id": null, "evidence_quote": "", "feedback": "This concise explanation correctly describes the purpose of a test set."}
+  }
+]

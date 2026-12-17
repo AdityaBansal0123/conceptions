@@ -1,0 +1,106 @@
+{
+  "kind": "live Groq synthetic integration smoke check, not benchmark comparison",
+  "model": "openai/gpt-oss-120b",
+  "calls_used": 10,
+  "call_limit": 10,
+  "history_http_status": 200,
+  "progress_http_status": 200,
+  "rows": [
+    {
+      "attempt_id": 1,
+      "question": "accuracy-v2",
+      "status": "failed",
+      "expected": [
+        "Correct",
+        "Incorrect"
+      ],
+      "latency_ms": 11309,
+      "failure_code": "invalid_output",
+      "duplicate_preserved": true
+    },
+    {
+      "attempt_id": 2,
+      "question": "accuracy-v2",
+      "status": "failed",
+      "expected": [
+        "Correct",
+        "Correct"
+      ],
+      "latency_ms": 2057,
+      "failure_code": "invalid_output",
+      "duplicate_preserved": true
+    },
+    {
+      "attempt_id": 3,
+      "question": "accuracy-v2",
+      "status": "failed",
+      "expected": [
+        "Ungradable",
+        "Ungradable"
+      ],
+      "latency_ms": 1675,
+      "failure_code": "invalid_output",
+      "duplicate_preserved": true
+    }
+  ],
+  "independent_label_review": false,
+  "diagnostic_calls": 2,
+  "diagnostic_findings": [
+    "One HTTP error (status not captured)",
+    "One feedback_citation_mismatch"
+  ],
+  "retries_after_citation_instruction": [
+    {
+      "attempt_id": 3,
+      "status": "complete",
+      "failure_code": "",
+      "latency_ms": 9094,
+      "labels": [
+        "Incorrect",
+        "Incorrect"
+      ],
+      "feedback": "The question expects the answer \u201cYes\u201d because high accuracy alone does not guarantee a useful model. Issues such as class imbalance, inappropriate metrics, or poor generalization can make a 95%\u2011accurate model poor. Your response \u201cMaybe\u201d and the statement \u201cI am not sure\u201d do not provide the required explanation. Review why accuracy can be misleading, e.g., a model may achieve high accuracy by correctly predicting the majority class while missing the minority class [cl-imbalance-v1].",
+      "citations": [
+        "cl-imbalance-v1"
+      ],
+      "result_http_status": 200
+    },
+    {
+      "attempt_id": 2,
+      "status": "failed",
+      "failure_code": "invalid_output",
+      "latency_ms": 1368
+    },
+    {
+      "attempt_id": 1,
+      "status": "complete",
+      "failure_code": "",
+      "latency_ms": 1753,
+      "labels": [
+        "Correct",
+        "Incorrect"
+      ],
+      "feedback": "Your answer is correct, but the reasoning is inaccurate. High accuracy does not automatically indicate overfitting; it can mask problems like class imbalance or poor performance on minority classes. One high accuracy alone is not sufficient evidence of overfitting [cl-overfitting-v1] and high accuracy can conceal poor performance on rare classes [cl-imbalance-v1].",
+      "citations": [
+        "cl-imbalance-v1",
+        "cl-overfitting-v1"
+      ],
+      "result_http_status": 200
+    },
+    {
+      "question": "factory follow-up",
+      "status": "failed",
+      "failure_code": "evaluation_error"
+    }
+  ],
+  "final_followup_retry": {
+    "status": "complete",
+    "failure_code": "",
+    "labels": [
+      "Correct",
+      "Correct"
+    ],
+    "feedback": "Your answer correctly gives a recall of zero and explains that the detector misses all faulty items while the overall accuracy is misleading. You also note that accuracy alone does not prove overfitting without comparing training and unseen data, which matches the expected reasoning.",
+    "citations": []
+  }
+}
