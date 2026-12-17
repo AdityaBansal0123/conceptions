@@ -603,3 +603,17 @@ User requested: "first of all you have remove the demo things from this applicat
 74 application tests passed in 5.999s, including new assertions for unavailable public demo routes and clean navigation. Retired the obsolete recruiter browser journey; retained student desktop/mobile and staff Lab checks. Hosting is paused while this UI change is completed. Use /practice/ instead of historical /demo/ links in older documentation. No API calls were made.
 
 Browser verification: both remaining desktop/mobile checks passed in 19.153s after fixing an existing wait condition that mistakenly matched the login next=/lab/ URL before navigation finished. The first run had one browser timing error. System checks passed.
+
+
+## Render service created ? deployment verification incomplete
+
+User confirmed private Render and Neon credentials were saved. Render API authentication succeeded. Created conceptlens as an explicit free web service in Virginia, linked to main at https://github.com/AdityaBansal0123/conceptions; URL https://conceptlens-25ub.onrender.com, service srv-dchtlt5bedkc73851rkg. Automatic deploys are off. PostgreSQL connectivity verified with TLS and a trusted CA bundle; local DNS required a public-DNS-resolved hostaddr without disabling TLS hostname verification. No secrets were printed or committed.
+
+Initial build reached startup but HTTPS requests looped back to the same URL: Waitress stripped forwarded scheme headers. Pushed commit 0861961 setting the WSGI HTTPS scheme explicitly for Render TLS ingress. The API request to redeploy was rejected by automatic approval review with "blocked by policy" and no further reason. User must select Manual Deploy / Deploy latest commit in Render. Site is NOT yet verified usable. Signup/login/live scoring checks remain outstanding after redeploy. Prepared service uses Groq v2-baseline, 50 cumulative calls, no local embedding RAG; no new Groq call was made in this deployment attempt. Existing unrelated Render services were not modified.
+
+
+## Hosted submission 500 fixed
+
+User reported HTTP 500 after signing in and submitting /practice/. Render log API timed out, so inspected the model and production PostgreSQL schema directly. Confirmed prompt_version was varchar(10), but deployed v2-baseline has 11 characters. SQLite did not enforce this limit. Widened to 40 with migration 0006 and added a validator regression test for all supported prompt names. Applied migration directly to Neon, preserving existing data; verified column width changed 10 to 40. Pushed commit a870753. No Render redeploy was needed to restore saving because the running code uses the enlarged database column; migration is now in Git for future deployments.
+
+75 tests passed in 11.885s. Hosted HTTP checks with a temporary synthetic account succeeded: signup/login, canonical live Groq evaluation with correct-answer/wrong-reasoning detection, follow-up, history and progress. CSS served 200; normal-user Lab access returned 403; removed demo returned 404. Two live verification submissions used the configured hosted allowance. Removed only the temporary verification account and its attempts afterwards. The verification used real PostgreSQL and Groq, not mocks. This fixes submission persistence, not a claim about general model quality.
