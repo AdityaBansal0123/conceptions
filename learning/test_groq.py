@@ -90,3 +90,10 @@ class GroqTests(TestCase):
         request.return_value = {'choices': [{'finish_reason': 'stop', 'message': {'content': output(cited_passage_ids=['invented'])}}]}
         with self.assertRaises(InvalidOutput):
             evaluate_live('question', RUBRICS['accuracy-v1'], 'Yes', WRONG, 'v2-rag', 'openai/gpt-oss-120b')
+
+    def test_supported_prompt_names_fit_database_column(self):
+        from ai.gemini import prompt_text
+        field = Attempt._meta.get_field('prompt_version')
+        for version in ['v1', 'v2', 'v2-baseline', 'v2-rag']:
+            self.assertTrue(prompt_text(version))
+            self.assertEqual(field.clean(version, None), version)

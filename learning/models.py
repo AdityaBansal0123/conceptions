@@ -44,7 +44,7 @@ class Attempt(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     status = models.CharField(max_length=12, default='pending', choices=[('pending', 'Pending'), ('complete', 'Complete'), ('failed', 'Failed')])
     evaluation_mode = models.CharField(max_length=10, default='offline', choices=[('offline', 'Offline demo'), ('live', 'Live Gemini')])
-    prompt_version = models.CharField(max_length=10, default='v1')
+    prompt_version = models.CharField(max_length=40, default='v1')
     model_id = models.CharField(max_length=150, blank=True)
     processing_since = models.DateTimeField(null=True, blank=True)
     failure_code = models.CharField(max_length=80, blank=True)
